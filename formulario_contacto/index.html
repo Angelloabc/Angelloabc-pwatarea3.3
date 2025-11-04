@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Contacto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    form {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      color: #555;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .success {
+      color: green;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="formulario">
+    <h2>Formulario de Contacto</h2>
+
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" placeholder="Tu nombre">
+    <p id="errorNombre" class="error"></p>
+
+    <label for="email">Correo Electrónico:</label>
+    <input type="email" id="email" placeholder="Tu correo">
+    <p id="errorEmail" class="error"></p>
+
+    <label for="mensaje">Mensaje:</label>
+    <textarea id="mensaje" placeholder="Escribe tu mensaje..."></textarea>
+    <p id="errorMensaje" class="error"></p>
+
+    <button type="submit">Enviar</button>
+    <p id="resultado" class="success"></p>
+  </form>
+
+  <script>
+    const formulario = document.getElementById('formulario');
+    const nombre = document.getElementById('nombre');
+    const email = document.getElementById('email');
+    const mensaje = document.getElementById('mensaje');
+    const resultado = document.getElementById('resultado');
+
+    formulario.addEventListener('submit', function(e) {
+      e.preventDefault(); // Evita que se recargue la página
+
+      let valido = true;
+
+      // Limpia errores previos
+      document.querySelectorAll('.error').forEach(e => e.textContent = '');
+
+      // Validaciones
+      if (nombre.value.trim() === '') {
+        document.getElementById('errorNombre').textContent = 'Por favor ingresa tu nombre.';
+        valido = false;
+      }
+
+      if (email.value.trim() === '') {
+        document.getElementById('errorEmail').textContent = 'Por favor ingresa tu correo.';
+        valido = false;
+      } else if (!/\S+@\S+\.\S+/.test(email.value)) {
+        document.getElementById('errorEmail').textContent = 'Correo no válido.';
+        valido = false;
+      }
+
+      if (mensaje.value.trim() === '') {
+        document.getElementById('errorMensaje').textContent = 'El mensaje no puede estar vacío.';
+        valido = false;
+      }
+
+      // Si todo está bien
+      if (valido) {
+        resultado.textContent = '✅ Formulario enviado correctamente.';
+        formulario.reset();
+        setTimeout(() => resultado.textContent = '', 4000);
+      }
+    });
+  </script>
+
+</body>
+</html>
